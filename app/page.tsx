@@ -1,5 +1,6 @@
 import { AppSidebar } from "@/components/app-sidebar";
-import { currentUser, room } from "@/lib/feed-data";
+import { PostCard } from "@/components/post-card";
+import { currentUser, posts, room } from "@/lib/feed-data";
 
 export default function Home() {
   const firstName = currentUser.name.split(" ")[0];
@@ -43,6 +44,19 @@ export default function Home() {
                 <circle cx="12" cy="13" r="4" />
               </svg>
             </span>
+          </div>
+
+          <div className="mb-[14px] flex items-center gap-[14px]">
+            <span className="text-[12.5px] font-extrabold tracking-[0.8px] text-[#8A7C6D]">
+              PUBLICADO HOY
+            </span>
+            <span className="h-px flex-1 bg-[#E7DAC8]" />
+          </div>
+
+          <div className="flex flex-col gap-4">
+            {posts.map((post) => (
+              <PostCard key={post.id} post={post} />
+            ))}
           </div>
         </div>
       </main>
