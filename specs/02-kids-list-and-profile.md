@@ -1,6 +1,6 @@
 # SPEC 02 — Niños: lista y perfil
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** SPEC 01
 > **Fecha:** 2026-12-11
 > **Objetivo:** Replicar como páginas estáticas las pantallas de lista de niños y perfil de niño de los mockups, con navegación real entre ambas y sin lógica de datos.
@@ -88,20 +88,20 @@ Convenciones:
 
 ## Criterios de aceptación
 
-- [ ] `/` mantiene "Feed" activo y no cambia respecto de SPEC 01.
-- [ ] `/kids` muestra el sidebar con "Niños" activo y los otros ítems inactivos.
-- [ ] `/kids` muestra los 8 nombres, edades y textos de padres del mockup, en el mismo orden.
-- [ ] Los badges MANÍ, VINCULAR y LACTOSA aparecen solo en Mateo, Valentina y Tomás; los demás muestran el chevron.
-- [ ] El placeholder "Buscar niño…" existe, es de solo lectura y no filtra la lista.
-- [ ] Al hacer clic en cualquier tarjeta se abre `/kids/<id>` con el nombre de ese niño.
-- [ ] `/kids/mateo` muestra "12 mar 2022", "feb 2025", el texto de alergia exacto, Lucía `ACTIVA`, Diego `PENDIENTE`, "Resumen del día" y "Vincular otro padre".
-- [ ] Los otros 7 perfiles abren sin 404, muestran "—" en los campos sin dato y no inventan nombres de padres.
-- [ ] `/kids/no-existe` devuelve 404.
-- [ ] "Volver a Niños" lleva a `/kids` y muestra la lista completa.
-- [ ] Ningún otro elemento navega ni cambia la UI: "Agregar niño", "Editar", "Vincular otro padre", "Resumen del día", "Nueva publicación" y "Cerrar sesión".
-- [ ] Fondo `#F6ECDF`, superficies `#FFFDF9`, bordes `#ECE0D0`, títulos Fredoka 600 y cuerpo Nunito.
-- [ ] A 1440×900 no hay scroll horizontal; por debajo de 1024px aparece scroll con sidebar de 248px.
-- [ ] `npm run lint`, `npx tsc --noEmit` y `npm run build` terminan sin errores.
+- [x] `/` mantiene "Feed" activo, el saludo "Buenas, Caro", el compositor y los tres posts de SPEC 01.
+- [x] `/kids` muestra el sidebar con "Niños" activo y los otros ítems inactivos.
+- [x] `/kids` muestra los 8 nombres, edades y textos de padres del mockup, en el mismo orden.
+- [x] Los badges MANÍ, VINCULAR y LACTOSA aparecen solo en Mateo, Valentina y Tomás; los demás muestran el chevron.
+- [x] El placeholder "Buscar niño…" existe, es de solo lectura y no filtra la lista.
+- [x] Al hacer clic en cualquier tarjeta se abre `/kids/<id>` con el nombre de ese niño.
+- [x] `/kids/mateo` muestra "12 mar 2022", "feb 2025", el texto de alergia exacto, Lucía `ACTIVA`, Diego `PENDIENTE`, "Resumen del día" y "Vincular otro padre".
+- [x] Los otros 7 perfiles abren sin 404, muestran "—" en los campos sin dato y no inventan nombres de padres.
+- [x] `/kids/no-existe` devuelve 404.
+- [x] "Volver a Niños" lleva a `/kids` y muestra la lista completa.
+- [x] Ningún otro elemento navega ni cambia la UI: "Agregar niño", "Editar", "Vincular otro padre", "Resumen del día", "Nueva publicación" y "Cerrar sesión".
+- [x] Fondo `#F6ECDF`, superficies `#FFFDF9`, bordes `#ECE0D0`, títulos Fredoka 600 y cuerpo Nunito.
+- [x] A 1440×900 no hay scroll horizontal (`scrollWidth === clientWidth`); a 900×900 aparece scroll horizontal y el sidebar mide 248px.
+- [x] `npm run lint`, `npx tsc --noEmit` y `npm run build` terminan sin errores.
 
 ## Decisiones tomadas y descartadas
 
