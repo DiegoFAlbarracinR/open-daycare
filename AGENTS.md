@@ -35,6 +35,8 @@ OpenDayCare: daycare app for staff and families, in Spanish. Currently an early 
 
 - Skills in `.agents/skills/`: `spec` (design a spec, never writes code) and `spec-impl` (implement only an `Approved`/`Aprobado` spec, one plan step at a time, no auto-commit).
 - Specs go in `specs/NN-slug.md` (`specs/` does not exist yet; the skill creates it plus `.spec-config.yml`).
+- Custom subagent `.opencode/agent/spec-verify.md` (`spec-verify`): verifies, corrects and ticks the acceptance criteria of an implemented spec using real evidence — static code, Context7 for Next.js/React/Tailwind, local `node_modules/next/dist/docs/`, Playwright for screens and `npm run lint` / `npx tsc --noEmit` / `npm run build`. It rewrites only the checks/criteria wording, never changes the spec status and never commits; bash commands require user confirmation. Screen captures go in `.playwright-mcp/<slug>-verificacion.png`.
+- Slash command `/spec-verify` in `.opencode/command/spec-verify.md`: runs the `spec-verify` agent against the spec passed as `$ARGUMENTS`.
 - `CLAUDE.md` just imports `@AGENTS.md`; keep both in sync.
 
 ## MCPs / tooling quirks

@@ -1,6 +1,6 @@
 # SPEC 01 — Home: feed del staff
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** Ninguna
 > **Fecha:** 2026-11-16
 > **Objetivo:** Reemplazar el home de OpenDayCare por el feed del mockup, replicando su diseño de forma estática y sin datos reales.
@@ -86,17 +86,17 @@ Convenciones:
 
 ## Criterios de aceptación
 
-- [ ] `/` muestra sidebar, saludo "Buenas, Caro", compositor y los tres posts del mockup.
-- [ ] El copy visible coincide palabra por palabra con `feed.dc.html` (audiencias, textos y contadores 3/1, 5/2, 8/0).
-- [ ] Fondo `#F6ECDF`, superficies `#FFFDF9` y bordes `#ECE0D0`; títulos en Fredoka 600 y cuerpo en Nunito.
-- [ ] "Feed" aparece activo (`#FBE3D8` / `#D9583C`) y los demás ítems del nav, inactivos.
-- [ ] Ningún enlace interno navega ni produce 404; clics en likes, comentarios, "Editar", "Nueva publicación" y "Cerrar sesión" no cambian la UI.
-- [ ] El post de actividad muestra el placeholder punteado con "Foto · pintando con témperas".
-- [ ] A 1440×900 el sidebar mide 248px, el contenido no supera 760px y no hay scroll horizontal.
-- [ ] Bajo 1024px aparece scroll horizontal conservando el sidebar de 248px.
-- [ ] No se agregan dependencias a `package.json` ni se requieren imágenes locales.
-- [ ] `npm run lint`, `npx tsc --noEmit` y `npm run build` terminan sin errores.
-- [ ] Captura guardada en `.playwright-mcp/feed-home.png`.
+- [x] `/` muestra sidebar, saludo "Buenas, Caro", compositor y los tres posts del mockup.
+- [x] El copy visible coincide palabra por palabra con `feed.dc.html` (audiencias, textos y contadores 3/1, 5/2, 8/0).
+- [x] Fondo `#F6ECDF`, superficies `#FFFDF9` y bordes `#ECE0D0`; títulos en Fredoka 600 y cuerpo en Nunito.
+- [x] "Feed" aparece activo (`#FBE3D8` / `#D9583C`) y los demás ítems del nav, inactivos.
+- [x] Ningún enlace interno navega ni produce 404; clics en likes, comentarios, "Editar", "Nueva publicación" y "Cerrar sesión" no cambian la UI.
+- [x] El post de actividad muestra el placeholder punteado con "Foto · pintando con témperas".
+- [x] A 1440×900 el sidebar mide 248px, el contenido no supera 760px y no hay scroll horizontal.
+- [x] Bajo 1024px aparece scroll horizontal conservando el sidebar de 248px.
+- [x] No se agregan dependencias a `package.json` ni se requieren imágenes locales.
+- [x] `npm run lint`, `npx tsc --noEmit` y `npm run build` terminan sin errores.
+- [x] Captura guardada en `.playwright-mcp/feed-home.png`.
 
 ## Decisiones tomadas y descartadas
 
