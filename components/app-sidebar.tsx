@@ -2,8 +2,8 @@ import { currentUser, room } from "@/lib/feed-data";
 
 const navItems = [
   {
+    key: "feed",
     label: "Feed",
-    active: true,
     icon: (
       <svg
         width="19"
@@ -20,8 +20,8 @@ const navItems = [
     ),
   },
   {
+    key: "kids",
     label: "Niños",
-    active: false,
     icon: (
       <svg
         width="19"
@@ -40,8 +40,8 @@ const navItems = [
     ),
   },
   {
+    key: "avisos",
     label: "Avisos",
-    active: false,
     icon: (
       <svg
         width="19"
@@ -58,8 +58,8 @@ const navItems = [
     ),
   },
   {
+    key: "mi-cuenta",
     label: "Mi cuenta",
-    active: false,
     icon: (
       <svg
         width="19"
@@ -78,7 +78,11 @@ const navItems = [
   },
 ];
 
-export function AppSidebar() {
+type AppSidebarProps = {
+  active?: "feed" | "kids";
+};
+
+export function AppSidebar({ active = "feed" }: AppSidebarProps) {
   return (
     <aside className="sticky top-0 flex h-screen w-[248px] flex-none flex-col border-r border-line bg-surface px-4 py-6">
       <div className="flex items-center gap-[11px] px-2 pb-[22px] pt-1">
@@ -124,20 +128,23 @@ export function AppSidebar() {
       </span>
 
       <nav className="flex flex-1 flex-col gap-1">
-        {navItems.map((item) => (
-          <span
-            key={item.label}
-            aria-current={item.active ? "page" : undefined}
-            className={
-              item.active
-                ? "flex items-center gap-3 rounded-[12px] bg-coral-soft px-3 py-[11px] text-[14.5px] font-extrabold text-coral-strong"
-                : "flex items-center gap-3 rounded-[12px] px-3 py-[11px] text-[14.5px] font-semibold text-[#6E6359]"
-            }
-          >
-            {item.icon}
-            {item.label}
-          </span>
-        ))}
+        {navItems.map((item) => {
+          const isActive = item.key === active;
+          return (
+            <span
+              key={item.label}
+              aria-current={isActive ? "page" : undefined}
+              className={
+                isActive
+                  ? "flex items-center gap-3 rounded-[12px] bg-coral-soft px-3 py-[11px] text-[14.5px] font-extrabold text-coral-strong"
+                  : "flex items-center gap-3 rounded-[12px] px-3 py-[11px] text-[14.5px] font-semibold text-[#6E6359]"
+              }
+            >
+              {item.icon}
+              {item.label}
+            </span>
+          );
+        })}
       </nav>
 
       <div className="mt-[10px] border-t border-line pt-[14px]">
