@@ -1,6 +1,6 @@
 # SPEC 04 — Agregar niño: formulario de alta
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** SPEC 01, SPEC 02
 > **Fecha:** 2026-12-14
 > **Objetivo:** Replicar como página estática la pantalla de alta de niños del mockup, accesible desde el botón "Agregar niño" de `/kids` y sin guardado real.
@@ -42,20 +42,20 @@ Este spec no introduce estructuras de datos nuevas ni modifica `lib/ninos-data.t
 
 ## Criterios de aceptación
 
-- [ ] `/kids/nuevo` renderiza sin 404 y muestra la tarjeta centrada, sin sidebar.
-- [ ] El fondo es `#F6ECDF` y la tarjeta tiene `max-width:520px`, fondo `#FBF4EC`, borde `#ECE0D0` y radio de 24px.
-- [ ] La cabecera muestra "Cancelar", "Agregar niño" y "Guardar" con los colores `#94887B`, `#3F362E` y `#D9583C`.
-- [ ] "Cancelar" y "Guardar" llevan a `/kids`.
-- [ ] Las etiquetas son exactamente NOMBRE COMPLETO, FECHA DE NACIMIENTO, SALA, ALERGIAS (ETIQUETAS) y NOTAS MÉDICAS.
-- [ ] Los placeholders son "Ej. Martina López", "dd/mm/aaaa", "Ej. Maní, Lactosa" e "Indicaciones, medicación, contactos…".
-- [ ] "Sala" muestra "Soles" con chevron decorativo y no es un `<select>`.
-- [ ] El textarea mide al menos 90px de alto y se redimensiona en vertical.
-- [ ] Los campos aceptan texto pero no envían ni validan: no hay `onSubmit`.
-- [ ] El botón "Agregar niño" de `/kids` lleva a `/kids/nuevo` y la lista conserva sus 8 niños.
-- [ ] No se modifica `lib/ninos-data.ts`.
-- [ ] Títulos en Fredoka 600, cuerpo en Nunito y tokens de SPEC 01.
-- [ ] A 1440×900 no hay scroll horizontal.
-- [ ] `npm run lint`, `npx tsc --noEmit` y `npm run build` terminan sin errores.
+- [x] `/kids/nuevo` renderiza sin 404 y muestra la tarjeta centrada, sin sidebar.
+- [x] El fondo es `#F6ECDF` y la tarjeta tiene `max-width:520px`, fondo `#FBF4EC`, borde `#ECE0D0` y radio de 24px.
+- [x] La cabecera muestra "Cancelar", "Agregar niño" y "Guardar" con los colores `#94887B`, `#3F362E` y `#D9583C`.
+- [x] "Cancelar" y "Guardar" llevan a `/kids`.
+- [x] Las etiquetas son exactamente NOMBRE COMPLETO, FECHA DE NACIMIENTO, SALA, ALERGIAS (ETIQUETAS) y NOTAS MÉDICAS.
+- [x] Los placeholders son "Ej. Martina López", "dd/mm/aaaa", "Ej. Maní, Lactosa" e "Indicaciones, medicación, contactos…".
+- [x] "Sala" muestra "Soles" con chevron decorativo y no es un `<select>`.
+- [x] El textarea mide al menos 90px de alto y se redimensiona en vertical.
+- [x] Los campos aceptan texto pero no envían ni validan: no hay `onSubmit`.
+- [x] El botón "Agregar niño" de `/kids` lleva a `/kids/nuevo` y la lista conserva sus 8 niños.
+- [x] No se modifica `lib/ninos-data.ts`.
+- [x] Títulos en Fredoka 600, cuerpo en Nunito y tokens de SPEC 01.
+- [x] A 1440×900 no hay scroll horizontal.
+- [x] `npm run lint`, `npx tsc --noEmit` y `npm run build` terminan sin errores.
 
 ## Decisiones tomadas y descartadas
 
