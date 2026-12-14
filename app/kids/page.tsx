@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { AppSidebar } from "@/components/app-sidebar";
 import { KidCard } from "@/components/kid-card";
 import { kids } from "@/lib/ninos-data";
@@ -23,7 +24,10 @@ export default function KidsPage() {
                 Niños
               </h1>
             </div>
-            <span className="flex items-center gap-2 rounded-[14px] bg-[linear-gradient(180deg,#F4977E,#EE8164)] px-[18px] py-[11px] text-[14.5px] font-extrabold text-white shadow-[0_8px_18px_-8px_rgba(238,129,100,0.7)]">
+            <Link
+              href="/kids/nuevo"
+              className="flex items-center gap-2 rounded-[14px] bg-[linear-gradient(180deg,#F4977E,#EE8164)] px-[18px] py-[11px] text-[14.5px] font-extrabold text-white shadow-[0_8px_18px_-8px_rgba(238,129,100,0.7)]"
+            >
               <svg
                 width="17"
                 height="17"
@@ -37,7 +41,7 @@ export default function KidsPage() {
                 <path d="M12 5v14M5 12h14" />
               </svg>
               Agregar niño
-            </span>
+            </Link>
           </div>
 
           <div className="mb-[22px] flex items-center gap-[11px] rounded-[14px] border border-line bg-surface px-4 py-3">
