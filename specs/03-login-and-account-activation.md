@@ -1,6 +1,6 @@
 # SPEC 03 — Acceso: login y activación de cuenta
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** SPEC 01
 > **Fecha:** 2026-12-14
 > **Objetivo:** Replicar como páginas estáticas las pantallas de inicio de sesión y activación de cuenta de los mockups, con login simplificado sin selector de rol y sin autenticación real.
@@ -67,18 +67,18 @@ Convenciones: sin persistencia ni sesión; los inputs son no controlados (`defau
 
 ## Criterios de aceptación
 
-- [ ] `/login` muestra el panel degradado con marca, titular, copete y "🌿 Guardería Sala Soles".
-- [ ] `/login` no contiene "INGRESO COMO", ni los botones Personal/Familia, ni sus SVGs de usuario.
-- [ ] `/login` muestra el email `caro@opendaycare.com`, el campo de contraseña y "¿Olvidaste tu contraseña?" sin acción.
-- [ ] "Iniciar sesión" lleva a `/` y "Activá tu cuenta" lleva a `/activar-cuenta`.
-- [ ] `/activar-cuenta` muestra el icono degradado, "Bienvenida a OpenDayCare", el texto de invitación y la tarjeta "M · Te invitaron a seguir a · Mateo · Sala Soles".
-- [ ] `/activar-cuenta` muestra código `7K4P9`, email `lucia.fernandez@gmail.com` y contraseña enmascarada.
-- [ ] El checkbox de autorización aparece marcado, se puede desmarcar y volver a marcar.
-- [ ] "Activar mi cuenta" lleva a `/` y "Iniciar sesión" lleva a `/login`; no hay 404.
-- [ ] Ambas rutas usan fondo `#FBF4EC`; `/` y `/kids` conservan `#F6ECDF`.
-- [ ] Títulos en Fredoka 600 y cuerpo en Nunito, con los tokens de SPEC 01.
-- [ ] A 1440×900 no hay scroll horizontal y el formulario no supera 440px de ancho.
-- [ ] `npm run lint`, `npx tsc --noEmit` y `npm run build` terminan sin errores.
+- [x] `/login` muestra el panel degradado con marca, titular, copete y "🌿 Guardería Sala Soles".
+- [x] `/login` no contiene "INGRESO COMO", ni los botones Personal/Familia, ni sus SVGs de usuario.
+- [x] `/login` muestra el email `caro@opendaycare.com`, el campo de contraseña y "¿Olvidaste tu contraseña?" sin acción.
+- [x] "Iniciar sesión" lleva a `/` y "Activá tu cuenta" lleva a `/activar-cuenta`.
+- [x] `/activar-cuenta` muestra el icono degradado, "Bienvenida a OpenDayCare", el texto de invitación y la tarjeta "M · Te invitaron a seguir a · Mateo · Sala Soles".
+- [x] `/activar-cuenta` muestra código `7K4P9`, email `lucia.fernandez@gmail.com` y contraseña enmascarada.
+- [x] El checkbox de autorización aparece marcado, se puede desmarcar y volver a marcar.
+- [x] "Activar mi cuenta" lleva a `/` y "Iniciar sesión" lleva a `/login`; no hay 404.
+- [x] Ambas rutas usan fondo `#FBF4EC`; `/` y `/kids` conservan `#F6ECDF`.
+- [x] Títulos en Fredoka 600 y cuerpo en Nunito, con los tokens de SPEC 01.
+- [x] A 1440×900 no hay scroll horizontal y el formulario no supera 440px de ancho.
+- [x] `npm run lint`, `npx tsc --noEmit` y `npm run build` terminan sin errores.
 
 ## Decisiones tomadas y descartadas
 
