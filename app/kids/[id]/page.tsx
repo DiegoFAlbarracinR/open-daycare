@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AppSidebar } from "@/components/app-sidebar";
+import { VincularPadre } from "@/components/vincular-padre";
 import { getKidById, type Parent } from "@/lib/ninos-data";
 
 export const metadata: Metadata = {
@@ -182,25 +183,7 @@ export default async function KidProfilePage({
                     {kid.parents.map((parent) => (
                       <ParentRow key={parent.id} parent={parent} />
                     ))}
-                    <span className="flex items-center gap-3 pt-2">
-                      <span className="flex h-10 w-10 flex-none items-center justify-center rounded-full border-[1.5px] border-dashed border-[#D8CBBA] text-[#B0A290]">
-                        <svg
-                          width="18"
-                          height="18"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2.2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        >
-                          <path d="M12 5v14M5 12h14" />
-                        </svg>
-                      </span>
-                      <span className="text-[14.5px] font-extrabold text-coral-deep">
-                        Vincular otro padre
-                      </span>
-                    </span>
+                    <VincularPadre kidName={kid.name} />
                   </div>
                 ) : (
                   <div className="text-[14.5px] text-muted">
