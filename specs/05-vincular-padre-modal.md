@@ -1,6 +1,6 @@
 # SPEC 05 — Vincular padre: modal de invitación
 
-> **Estado:** Aprobado
+> **Estado:** Implementado
 > **Depende de:** SPEC 01, SPEC 02
 > **Fecha:** 2026-12-15
 > **Objetivo:** Replicar como modal el formulario de invitación de `vincular-padre.dc.html`, abierto desde "Vincular otro padre" en `/kids/[id]`, sin envío real ni persistencia.
@@ -46,19 +46,19 @@ No introduce estructuras nuevas. Reutiliza `Kid` de `lib/ninos-data.ts`; el úni
 
 ## Criterios de aceptación
 
-- [ ] Al hacer clic en "Vincular otro padre" en `/kids/mateo` se abre la tarjeta, sin cambiar de URL.
-- [ ] La cabecera muestra "Vincular padre" y "a Mateo Fernández".
-- [ ] El botón X cierra el modal y deja el perfil intacto.
-- [ ] No hay scrim: tarjeta centrada sobre `#F6ECDF`, `max-width:480px`, fondo `#FBF4EC`, borde `#ECE0D0`, radio 24px.
-- [ ] El banner azul contiene el texto exacto del mockup con su icono de información.
-- [ ] Las etiquetas son NOMBRE DEL PADRE/MADRE, EMAIL y PARENTESCO; placeholders "Ej. Diego Fernández" y "correo@ejemplo.com".
-- [ ] Las pills son Mamá, Papá y Tutor/a; Mamá inicia activa y el clic cambia el resaltado.
-- [ ] El bloque muestra CÓDIGO DE INVITACIÓN, `7K4P9` y "Vence en 7 días".
-- [ ] "Enviar invitación" cierra el modal; no hay `onSubmit`, petición ni validación.
-- [ ] `app/kids/[id]/page.tsx` sigue exportando `metadata` y el resto del perfil no cambia.
-- [ ] No se modifica `lib/ninos-data.ts` ni el tipo `Parent`.
-- [ ] A 1440×900 no hay scroll horizontal.
-- [ ] `npm run lint`, `npx tsc --noEmit` y `npm run build` terminan sin errores.
+- [x] Al hacer clic en "Vincular otro padre" en `/kids/mateo` se abre la tarjeta, sin cambiar de URL.
+- [x] La cabecera muestra "Vincular padre" y "a Mateo Fernández".
+- [x] El botón X cierra el modal y deja el perfil intacto.
+- [x] No hay scrim: tarjeta centrada sobre `#F6ECDF`, `max-width:480px`, fondo `#FBF4EC`, borde `#ECE0D0`, radio 24px.
+- [x] El banner azul contiene el texto exacto del mockup con su icono de información.
+- [x] Las etiquetas son NOMBRE DEL PADRE/MADRE, EMAIL y PARENTESCO; placeholders "Ej. Diego Fernández" y "correo@ejemplo.com".
+- [x] Las pills son Mamá, Papá y Tutor/a; Mamá inicia activa y el clic cambia el resaltado.
+- [x] El bloque muestra CÓDIGO DE INVITACIÓN, `7K4P9` y "Vence en 7 días".
+- [x] "Enviar invitación" cierra el modal; no hay `onSubmit`, petición ni validación.
+- [x] `app/kids/[id]/page.tsx` sigue exportando `metadata` y el resto del perfil no cambia.
+- [x] No se modifica `lib/ninos-data.ts` ni el tipo `Parent`.
+- [x] A 1440×900 no hay scroll horizontal.
+- [x] `npm run lint`, `npx tsc --noEmit` y `npm run build` terminan sin errores.
 
 ## Decisiones tomadas y descartadas
 
