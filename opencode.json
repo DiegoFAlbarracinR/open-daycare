@@ -8,7 +8,7 @@
     }
   },
   "references": {
-    "docs": {
+    "db-schema": {
       "path": "../07-DB-Schema",
       "description": "Para la creación de la base de datos, se debe seguir el esquema de la carpeta 07-DB-Schema"
     }
