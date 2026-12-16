@@ -41,13 +41,14 @@ OpenDayCare: daycare app for staff and families, in Spanish. Currently an early 
 
 ## Supabase
 
+- **Siempre usa migraciones (`supabase_apply_migration`) para cualquier cambio en la base de datos.** Nunca ejecutes DDL/DML directamente con `supabase_execute_sql` para crear, alterar o eliminar tablas, columnas, índices, triggers, políticas RLS, extensiones o datos semilla. Las migraciones son el único mecanismo aceptado para manipular el esquema y los datos de forma versionada y reproducible.
 - Use the Supabase MCP for database operations: migrations, Edge Functions, logs, notebooks, issues, and project configuration.
 - Load the `supabase` skill for any Supabase task (Database, Auth, Edge Functions, Realtime, Storage, RLS, CLI/MCP, debugging).
 - Load the `supabase-postgres-best-practices` skill before writing or changing any Postgres schema, migrations, RLS policies, indexes, triggers, or queries — even for small changes.
 - SQL runs on the project's database server. Never read server-side files or run OS commands via SQL (e.g. `COPY ... FROM '/path'`, `pg_read_file`, `lo_import`).
 - Before making schema changes, inspect existing tables. When debugging, start with project issues and logs (security, performance, health).
-- Use `supabase_apply_migration` for DDL operations; split large schemas or seed data into multiple migrations.
-- Use `supabase_execute_sql` only for read-only queries; destructive statements may require user confirmation.
+- Use `supabase_apply_migration` for all DDL and DML operations; split large schemas or seed data into multiple migrations.
+- Use `supabase_execute_sql` **únicamente para consultas de lectura** (SELECT); cualquier operación destructiva o de escritura debe ir en una migración.
 - Install the Supabase agent skill for local development: `npx skills add supabase/agent-skills`. Prefer local testing before applying remote changes.
 
 ## MCPs / tooling quirks
