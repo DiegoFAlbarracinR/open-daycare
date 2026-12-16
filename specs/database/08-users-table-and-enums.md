@@ -3,7 +3,7 @@
 > **Estado:** Implementado
 > **Depende de:** SPEC 07
 > **Fecha:** 2026-12-16
-> **Objetivo:** Crear los enums `user_role` y `user_status` y la tabla `users` con FK a `daycares`, su RLS básico, trigger de `updated_at`, y seed data con un usuario por cada rol vinculado al daycare de ejemplo.
+> **Objetivo:** Crear los enums `user_role` y `user_status` y la tabla `users` con FK a `daycares`, su RLS básico, trigger de `updated_at`, y seed data con un usuario por cada rol vinculado al daycare de ejemplo. Incluye entries en `auth.users` con password `password123` para login real.
 
 ## Alcance
 
@@ -52,7 +52,9 @@ CREATE TABLE users (
 
 Nota: La FK `id → auth.users(id)` se añade con `ALTER TABLE` porque `auth.users` puede no existir al momento del `CREATE TABLE` de la tabla. En la práctica, en Supabase, `auth.users` ya existe.
 
-Seed data:
+## Seed data
+
+### Tabla `users` (SPEC 07 + este spec)
 
 ```sql
 INSERT INTO users (id, daycare_id, role, status, full_name, avatar_url, notify_on_post, daily_summary_enabled, created_at, updated_at) VALUES
@@ -61,18 +63,33 @@ INSERT INTO users (id, daycare_id, role, status, full_name, avatar_url, notify_o
   ('10000000-0000-0000-0000-000000000003', '00000000-0000-0000-0000-000000000001', 'admin',  'active', 'María Torres', null, true, true, now(), now());
 ```
 
+### Credenciales de prueba (`auth.users` — migración `003_seed_auth_users.sql`)
+
+Estos registros se crean en `auth.users` con la función `crypt()` de la extensión `pgcrypto`, lo que permite login real vía `supabase.auth.signInWithPassword`.
+
+| Rol | Email | Password | Full Name | UUID |
+|---|---|---|---|---|
+| staff | `ana@salasoles.test` | `password123` | Ana García | `10000000-0000-0000-0000-000000000001` |
+| parent | `carlos@salasoles.test` | `password123` | Carlos López | `10000000-0000-0000-0000-000000000002` |
+| admin | `maria@salasoles.test` | `password123` | María Torres | `10000000-0000-0000-0000-000000000003` |
+
+Los `id` de `auth.users` coinciden con los `id` de `users` para que la FK funcione.
+
 Convenciones:
 
 - `id` es el mismo UUID que `auth.users(id)` — no se genera automáticamente aquí.
 - `daycare_id` NOT NULL — un usuario siempre pertenece a un daycare (1 usuario → 1 daycare, 1 daycare → N usuarios).
 - Todos los enums y nombres de tablas/columnas en inglés. Etiquetas de UI en español.
+- Las credenciales de prueba usan dominios `.test` para diferenciarlas de emails reales.
 
 ## Plan de implementación
 
-1. Crear `supabase/migrations/002_create_users_and_enums.sql` con el DDL completo: creación de enums, tabla `users`, FK a `auth.users`, FK a `daycares`, trigger de `updated_at`, `ENABLE ROW LEVEL SECURITY` y política RLS para `authenticated`, y seed data. Verificar: el archivo existe y tiene sintaxis SQL válida.
+1. Crear `supabase/migrations/002_create_users_and_enums.sql` con el DDL completo: creación de enums, tabla `users`, FK a `auth.users`, FK a `daycares`, trigger de `updated_at`, `ENABLE ROW LEVEL SECURITY` y política RLS para `authenticated`. Verificar: el archivo existe y tiene sintaxis SQL válida.
 2. Aplicar la migración con `supabase_apply_migration` name `002_create_users_and_enums`. Verificar: la tabla `users` aparece en `supabase_list_tables` y los enums existen.
-3. Verificar que los 3 seed users existen con sus roles correctos. Verificar: `SELECT id, role, full_name FROM users WHERE daycare_id = '00000000-0000-0000-0000-000000000001'` devuelve las 3 filas esperadas.
-4. Verificar RLS: confirmar que `users` tiene RLS habilitado y al menos una política para `authenticated`. Verificar: `SELECT schemaname, tablename, policyname FROM pg_policies WHERE tablename = 'users'`.
+3. Crear `supabase/migrations/003_seed_auth_users.sql` con: `INSERT INTO auth.users` usando `crypt('password123', gen_salt('bf'))` para los 3 usuarios, seguido de `INSERT INTO users` con los mismos UUIDs. Verificar: los registros existen en ambas tablas.
+4. Verificar que los 3 seed users existen con sus roles correctos. Verificar: `SELECT id, role, full_name FROM users WHERE daycare_id = '00000000-0000-0000-0000-000000000001'` devuelve las 3 filas esperadas.
+5. Verificar RLS: confirmar que `users` tiene RLS habilitado y al menos una política para `authenticated`. Verificar: `SELECT schemaname, tablename, policyname FROM pg_policies WHERE tablename = 'users'`.
+6. Verificar login funcional: `supabase.auth.signInWithPassword({ email: 'ana@salasoles.test', password: 'password123' })` retorna sesión válida.
 
 ## Criterios de aceptación
 
@@ -86,6 +103,7 @@ Convenciones:
 - [ ] El trigger de `updated_at` actualiza la columna en cada UPDATE.
 - [ ] Existen 3 seed users (staff, parent, admin) vinculados al daycare "Guardería Sala Soles".
 - [ ] `supabase_list_tables` muestra `users` en el schema `public`.
+- [ ] Los 3 seed auth users en `auth.users` tienen password `password123` funcional para login con `signInWithPassword`.
 
 ## Decisiones tomadas y descartadas
 
@@ -93,6 +111,8 @@ Convenciones:
 - **Sí:** crear solo los enums `user_role` y `user_status`. Los demás (`relationship_type`, `invitation_status`, `post_type`, `child_status`) pertenecen a specs de otras tablas.
 - **Sí:** RLS básico con acceso total para `authenticated`. Granularidad por rol en spec futuro.
 - **Sí:** 3 seed users con UUIDs fijos (staff, parent, admin) vinculados al daycare del SPEC 07.
+- **Sí:** separar `003_seed_auth_users.sql` de `002`. El seed de `auth.users` necesita `pgcrypto` y puede fallar en ambientes sin la extensión. Mantenerlo en migración independiente permite aplicar el DDL sin los datos de prueba.
+- **Sí:** password `password123` para todos los usuarios de prueba. Simple y memorable para desarrollo local.
 - **No:** trigger `AFTER INSERT` en `auth.users`. Sin pantallas de signup/login operativas no se puede probar end-to-end. Se diferirá.
 - **No:** columnas `email` ni `password_hash`. Supabase Auth ya los gestiona en `auth.users`.
 
