@@ -1,5 +1,6 @@
 export const staffLogin = {
-  email: "caro@opendaycare.com",
+  email: "ana@salasoles.test",
+  password: "password123",
 };
 
 export type Invitation = {

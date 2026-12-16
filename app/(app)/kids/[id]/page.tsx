@@ -10,6 +10,10 @@ export const metadata: Metadata = {
   description: "Perfil de un niño de la sala Soles.",
 };
 
+type KidProfilePageProps = {
+  params: Promise<{ id: string }>;
+};
+
 function parentsLabel(count: number): string {
   if (count === 0) return "sin padres vinculados";
   if (count === 1) return "1 padre vinculado";
@@ -50,7 +54,7 @@ function ParentRow({ parent }: { parent: Parent }) {
 
 export default async function KidProfilePage({
   params,
-}: PageProps<"/kids/[id]">) {
+}: KidProfilePageProps) {
   const { id } = await params;
   const kid = getKidById(id);
 

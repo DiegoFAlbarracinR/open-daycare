@@ -2,6 +2,11 @@ import type { Metadata } from "next";
 import { Fredoka, Nunito } from "next/font/google";
 import "./globals.css";
 
+type LayoutProps = {
+  children: React.ReactNode;
+  params: Promise<Record<string, string>>;
+};
+
 const fredoka = Fredoka({
   variable: "--font-fredoka",
   subsets: ["latin"],
@@ -19,7 +24,7 @@ export const metadata: Metadata = {
   description: "Feed del staff de la guardería OpenDayCare.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: LayoutProps) {
   return (
     <html
       lang="es"
