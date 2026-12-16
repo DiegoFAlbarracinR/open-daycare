@@ -52,6 +52,20 @@ OpenDayCare: daycare app for staff and families, in Spanish. Currently an early 
 - Use `supabase_execute_sql` **únicamente para consultas de lectura** (SELECT); cualquier operación destructiva o de escritura debe ir en una migración.
 - Install the Supabase agent skill for local development: `npx skills add supabase/agent-skills`. Prefer local testing before applying remote changes.
 
+## Supabase client (paquetes del proyecto)
+
+- `@supabase/supabase-js` — cliente principal de Supabase para consultas, auth y realtime.
+- `@supabase/ssr` — utilidades para SSR/SSG en Next.js (`createServerClient`, `createBrowserClient`).
+- Variables de entorno en `.env.local`: `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
+- Helpers de cliente en `utils/supabase/`:
+  - `@/utils/supabase/server` — `createClient(cookieStore)`: para Server Components y Server Actions. Recibe el `cookieStore` de `next/headers`.
+  - `@/utils/supabase/client` — `createClient()`: para componentes de cliente (`"use client"`).
+  - `@/utils/supabase/middleware` — `createClient(request)`: interno; lo usa `middleware.ts` en la raíz para refrescar cookies de sesión en cada request.
+- `middleware.ts` (raíz): exporta `middleware(request)` y `config` con matcher que excluye `_next/static`, `_next/image`, `favicon.ico` y assets estáticos.
+- **Uso en Server Components / Server Actions**: `const supabase = createClient(await cookies())` y luego `supabase.from('tabla').select()`.
+- **Uso en Client Components**: `const supabase = createClient()` dentro del componente con `"use client"`.
+- Las cookies se gestionan automáticamente por `@supabase/ssr` y el middleware; no manipularlas manualmente.
+
 ## MCPs / tooling quirks
 
 - Playwright artifacts (screenshots, logs, snapshots) must go in `.playwright-mcp/` — note the actual folder spelling; `.gitignore` lists `.playwrigth-mcp/*` (typo) so that folder is currently not ignored.
