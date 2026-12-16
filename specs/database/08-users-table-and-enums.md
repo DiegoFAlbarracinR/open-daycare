@@ -1,6 +1,6 @@
 # SPEC 08 — Crear tabla `users` y enums `user_role` + `user_status`
 
-> **Estado:** Approved
+> **Estado:** Implementado
 > **Depende de:** SPEC 07
 > **Fecha:** 2026-12-16
 > **Objetivo:** Crear los enums `user_role` y `user_status` y la tabla `users` con FK a `daycares`, su RLS básico, trigger de `updated_at`, y seed data con un usuario por cada rol vinculado al daycare de ejemplo.
