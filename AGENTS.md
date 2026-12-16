@@ -33,11 +33,22 @@ OpenDayCare: daycare app for staff and families, in Spanish. Currently an early 
 
 ## Spec-driven workflow
 
-- Skills in `.agents/skills/`: `spec` (design a spec, never writes code) and `spec-impl` (implement only an `Approved`/`Aprobado` spec, one plan step at a time, no auto-commit).
+- Skills in `.agents/skills/`: `spec` (design a spec, never writes code), `spec-impl` (implement only an `Approved`/`Aprobado` spec, one plan step at a time, no auto-commit), `supabase` (Supabase products, client libraries, auth, RLS, CLI/MCP, debugging), `supabase-postgres-best-practices` (Postgres schema design, migrations, RLS, indexes, triggers, performance, security), and `context7-mcp` / `find-skills` (discover and install agent skills).
 - Specs go in `specs/NN-slug.md` (`specs/` does not exist yet; the skill creates it plus `.spec-config.yml`).
 - Custom subagent `.opencode/agent/spec-verify.md` (`spec-verify`): verifies, corrects and ticks the acceptance criteria of an implemented spec using real evidence — static code, Context7 for Next.js/React/Tailwind, local `node_modules/next/dist/docs/`, Playwright for screens and `npm run lint` / `npx tsc --noEmit` / `npm run build`. It rewrites only the checks/criteria wording, never changes the spec status and never commits; bash commands require user confirmation. Screen captures go in `.playwright-mcp/<slug>-verificacion.png`.
 - Slash command `/spec-verify` in `.opencode/command/spec-verify.md`: runs the `spec-verify` agent against the spec passed as `$ARGUMENTS`.
 - `CLAUDE.md` just imports `@AGENTS.md`; keep both in sync.
+
+## Supabase
+
+- Use the Supabase MCP for database operations: migrations, Edge Functions, logs, notebooks, issues, and project configuration.
+- Load the `supabase` skill for any Supabase task (Database, Auth, Edge Functions, Realtime, Storage, RLS, CLI/MCP, debugging).
+- Load the `supabase-postgres-best-practices` skill before writing or changing any Postgres schema, migrations, RLS policies, indexes, triggers, or queries — even for small changes.
+- SQL runs on the project's database server. Never read server-side files or run OS commands via SQL (e.g. `COPY ... FROM '/path'`, `pg_read_file`, `lo_import`).
+- Before making schema changes, inspect existing tables. When debugging, start with project issues and logs (security, performance, health).
+- Use `supabase_apply_migration` for DDL operations; split large schemas or seed data into multiple migrations.
+- Use `supabase_execute_sql` only for read-only queries; destructive statements may require user confirmation.
+- Install the Supabase agent skill for local development: `npx skills add supabase/agent-skills`. Prefer local testing before applying remote changes.
 
 ## MCPs / tooling quirks
 
