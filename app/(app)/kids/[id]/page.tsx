@@ -2,65 +2,37 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AppSidebar } from "@/components/app-sidebar";
-import { VincularPadre } from "@/components/vincular-padre";
-import { getKidById, type Parent } from "@/lib/ninos-data";
+import { createClient } from "@/utils/supabase/server";
+import { cookies } from "next/headers";
+import { getAge, getInitial, formatDate, formatEnrolled, getAllergyLabel } from "@/lib/children-helpers";
 
 export const metadata: Metadata = {
   title: "OpenDayCare — Perfil del niño",
-  description: "Perfil de un niño de la sala Soles.",
+  description: "Perfil de un niño de la guardería.",
 };
 
 type KidProfilePageProps = {
   params: Promise<{ id: string }>;
 };
 
-function parentsLabel(count: number): string {
-  if (count === 0) return "sin padres vinculados";
-  if (count === 1) return "1 padre vinculado";
-  return `${count} padres vinculados`;
-}
-
-function ParentRow({ parent }: { parent: Parent }) {
-  const isActive = parent.status === "ACTIVA";
-
-  return (
-    <div className="flex items-center gap-3">
-      <div
-        className="flex h-10 w-10 flex-none items-center justify-center rounded-full font-display text-[16px] font-semibold text-white"
-        style={{ backgroundColor: parent.avatarBg }}
-      >
-        {parent.initial}
-      </div>
-      <div className="min-w-0 flex-1">
-        <div className="text-[14.5px] font-extrabold text-ink">
-          {parent.name}
-        </div>
-        <div className="text-[12.5px] text-muted-soft">
-          {parent.relationship} · {isActive ? "activa" : "invitación enviada"}
-        </div>
-      </div>
-      <span
-        className={`flex-none rounded-full px-[9px] py-1 text-[10.5px] font-extrabold ${
-          isActive
-            ? "bg-[#CFEBD8] text-[#3E9B6C]"
-            : "bg-[#F7E7A6] text-[#9A7B1E]"
-        }`}
-      >
-        {parent.status}
-      </span>
-    </div>
-  );
-}
-
 export default async function KidProfilePage({
   params,
 }: KidProfilePageProps) {
+  const supabase = createClient(await cookies());
   const { id } = await params;
-  const kid = getKidById(id);
 
-  if (!kid) {
+  const { data: child } = await supabase
+    .from("children")
+    .select("*, rooms(name)")
+    .eq("id", id)
+    .single();
+
+  if (!child) {
     notFound();
   }
+
+  const age = getAge(child.birth_date);
+  const initial = getInitial(child.full_name);
 
   return (
     <div className="flex min-h-screen min-w-[1024px] bg-cream">
@@ -91,24 +63,27 @@ export default async function KidProfilePage({
               <div className="flex items-center gap-[18px]">
                 <div
                   className="flex h-[84px] w-[84px] flex-none items-center justify-center rounded-full font-display text-[34px] font-semibold"
-                  style={{ backgroundColor: kid.avatarBg, color: kid.avatarFg }}
+                  style={{ backgroundColor: "#A9D9E8", color: "#1F7A93" }}
                 >
-                  {kid.initial}
+                  {initial}
                 </div>
                 <div className="flex-1">
                   <h1 className="m-0 font-display text-[28px] font-semibold leading-[1.2] text-ink">
-                    {kid.name}
+                    {child.full_name}
                   </h1>
                   <p className="m-0 mt-[3px] text-[15px] text-muted">
-                    {kid.age} años · Sala Soles
+                    {age} años · Sala {child.rooms.name}
                   </p>
                 </div>
-                <span className="flex-none rounded-[12px] border-[1.5px] border-line bg-surface px-4 py-[9px] text-[14px] font-bold text-[#6E6359]">
+                <Link
+                  href={`/kids/${child.id}/editar`}
+                  className="flex-none rounded-[12px] border-[1.5px] border-line bg-surface px-4 py-[9px] text-[14px] font-bold text-[#6E6359]"
+                >
                   Editar
-                </span>
+                </Link>
               </div>
 
-              {kid.allergyNote && (
+              {child.allergy_tags && child.allergy_tags.length > 0 && (
                 <div className="flex gap-[14px] rounded-[16px] bg-[#FBDAD6] p-4 px-[18px]">
                   <div className="flex h-10 w-10 flex-none items-center justify-center rounded-[11px] bg-[#F4A8A0]">
                     <svg
@@ -130,7 +105,8 @@ export default async function KidProfilePage({
                       Alergias y notas
                     </div>
                     <div className="text-[14.5px] leading-[1.5] text-[#B25249]">
-                      {kid.allergyNote}
+                      {child.allergy_tags.map(getAllergyLabel).join(", ")}
+                      {child.medical_notes && `. ${child.medical_notes}`}
                     </div>
                   </div>
                 </div>
@@ -142,26 +118,29 @@ export default async function KidProfilePage({
                     Fecha de nacimiento
                   </span>
                   <span className="text-[14.5px] font-extrabold text-ink">
-                    {kid.birthDate ?? "—"}
+                    {formatDate(child.birth_date)}
                   </span>
                 </div>
                 <div className="flex justify-between border-b border-line-soft px-[18px] py-[15px]">
                   <span className="text-[14.5px] text-muted">Sala</span>
                   <span className="text-[14.5px] font-extrabold text-ink">
-                    Soles
+                    {child.rooms.name}
                   </span>
                 </div>
                 <div className="flex justify-between px-[18px] py-[15px]">
                   <span className="text-[14.5px] text-muted">Ingreso</span>
                   <span className="text-[14.5px] font-extrabold text-ink">
-                    {kid.admission ?? "—"}
+                    {formatEnrolled(child.enrolled_at)}
                   </span>
                 </div>
               </div>
             </div>
 
             <div className="flex w-[300px] flex-none flex-col gap-[14px]">
-              <span className="flex w-full items-center justify-center gap-[9px] rounded-[14px] bg-ink px-[13px] py-[13px] text-[15px] font-extrabold text-white">
+              <Link
+                href={`/kids/${child.id}/resumen`}
+                className="flex w-full items-center justify-center gap-[9px] rounded-[14px] bg-ink px-[13px] py-[13px] text-[15px] font-extrabold text-white"
+              >
                 <svg
                   width="18"
                   height="18"
@@ -176,24 +155,15 @@ export default async function KidProfilePage({
                   <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
                 </svg>
                 Resumen del día
-              </span>
+              </Link>
 
               <div className="rounded-[16px] border border-line bg-surface p-4 px-[18px]">
                 <div className="mb-[14px] text-[12.5px] font-extrabold tracking-[0.8px] text-[#8A7C6D]">
                   PADRES VINCULADOS
                 </div>
-                {kid.parents ? (
-                  <div className="flex flex-col gap-[14px]">
-                    {kid.parents.map((parent) => (
-                      <ParentRow key={parent.id} parent={parent} />
-                    ))}
-                    <VincularPadre kidName={kid.name} />
-                  </div>
-                ) : (
-                  <div className="text-[14.5px] text-muted">
-                    {parentsLabel(kid.parentsLinked)}
-                  </div>
-                )}
+                <div className="text-[14.5px] text-muted">
+                  Sin padres vinculados.
+                </div>
               </div>
             </div>
           </div>

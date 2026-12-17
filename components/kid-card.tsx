@@ -1,47 +1,73 @@
 import Link from "next/link";
-import type { Kid, KidBadge } from "@/lib/ninos-data";
+import { getAllergyLabel } from "@/lib/children-helpers";
 
-const badgeStyles: Record<Exclude<KidBadge, null>, string> = {
+const badgeStyles: Record<string, string> = {
   MANÍ: "bg-[#FBD8CC] text-[#D9684A]",
   LACTOSA: "bg-[#FBD8CC] text-[#D9684A]",
-  VINCULAR: "bg-[#F9D2DE] text-[#C56486]",
+  GLUTEN: "bg-[#FBD8CC] text-[#D9684A]",
+  HUEVO: "bg-[#FBD8CC] text-[#D9684A]",
+  SOYA: "bg-[#FBD8CC] text-[#D9684A]",
+  PESCADO: "bg-[#FBD8CC] text-[#D9684A]",
+  MARISCOS: "bg-[#FBD8CC] text-[#D9684A]",
+  "FRUTOS SECOS": "bg-[#FBD8CC] text-[#D9684A]",
+  TRIGO: "bg-[#FBD8CC] text-[#D9684A]",
 };
 
-function parentsLabel(count: number): string {
-  if (count === 0) return "sin padres vinculados";
-  if (count === 1) return "1 padre vinculado";
-  return `${count} padres vinculados`;
-}
+const avatarColors = [
+  { bg: "#A9D9E8", fg: "#1F7A93" },
+  { bg: "#F4B8CC", fg: "#C44A7A" },
+  { bg: "#B9DEC4", fg: "#3E8B62" },
+  { bg: "#F4DC8E", fg: "#9A7B1E" },
+  { bg: "#C9B6E8", fg: "#7B5FC0" },
+];
 
 type KidCardProps = {
-  kid: Kid;
+  child: {
+    id: string;
+    name: string;
+    age: number;
+    initial: string;
+    badge: string | null;
+  };
 };
 
-export function KidCard({ kid }: KidCardProps) {
+function getAvatarColor(name: string) {
+  let hash = 0;
+  for (let i = 0; i < name.length; i++) {
+    hash = name.charCodeAt(i) + ((hash << 5) - hash);
+  }
+  return avatarColors[Math.abs(hash) % avatarColors.length];
+}
+
+export function KidCard({ child }: KidCardProps) {
+  const colors = getAvatarColor(child.name);
+  const badgeLabel = child.badge ? getAllergyLabel(child.badge) : null;
+  const badgeStyle = badgeLabel ? badgeStyles[badgeLabel] : null;
+
   return (
     <Link
-      href={`/kids/${kid.id}`}
+      href={`/kids/${child.id}`}
       className="flex min-w-0 items-center gap-[14px] rounded-[18px] border border-line bg-surface p-4 shadow-[0_4px_14px_-12px_rgba(120,90,60,0.5)] transition-[transform,border-color] duration-150 hover:-translate-y-0.5 hover:border-[#F2A78E]"
     >
       <div
         className="flex h-12 w-12 flex-none items-center justify-center rounded-full font-display text-[19px] font-semibold"
-        style={{ backgroundColor: kid.avatarBg, color: kid.avatarFg }}
+        style={{ backgroundColor: colors.bg, color: colors.fg }}
       >
-        {kid.initial}
+        {child.initial}
       </div>
       <div className="min-w-0 flex-1">
         <div className="font-display text-[16px] font-semibold text-ink">
-          {kid.name}
+          {child.name}
         </div>
         <div className="text-[13px] text-muted-soft">
-          {kid.age} años · {parentsLabel(kid.parentsLinked)}
+          {child.age} años
         </div>
       </div>
-      {kid.badge ? (
+      {badgeLabel && badgeStyle ? (
         <span
-          className={`flex-none rounded-full px-[9px] py-[5px] text-[11px] font-extrabold ${badgeStyles[kid.badge]}`}
+          className={`flex-none rounded-full px-[9px] py-[5px] text-[11px] font-extrabold ${badgeStyle}`}
         >
-          {kid.badge}
+          {badgeLabel}
         </span>
       ) : (
         <svg
