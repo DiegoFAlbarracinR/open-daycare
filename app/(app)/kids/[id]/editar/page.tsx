@@ -18,6 +18,13 @@ export default function EditarNinoPage() {
   );
   const [rooms, setRooms] = useState<RoomFromDB[]>([]);
   const [loading, setLoading] = useState(true);
+  const [formData, setFormData] = useState<{
+    full_name: string;
+    birth_date: string;
+    room_id: string;
+    allergy_tags: string[] | null;
+    medical_notes: string | null;
+  } | null>(null);
   const supabase = createClient();
 
   useEffect(() => {
@@ -36,14 +43,6 @@ export default function EditarNinoPage() {
     }
     loadData();
   }, [id, supabase, router]);
-
-  const [formData, setFormData] = useState<{
-    full_name: string;
-    birth_date: string;
-    room_id: string;
-    allergy_tags: string[] | null;
-    medical_notes: string | null;
-  } | null>(null);
 
   if (loading || !formData) {
     return (

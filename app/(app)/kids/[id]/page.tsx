@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AppSidebar } from "@/components/app-sidebar";
+import { VincularPadre } from "@/components/vincular-padre";
 import { createClient } from "@/utils/supabase/server";
 import { cookies } from "next/headers";
 import { getAge, getInitial, formatDate, formatEnrolled, getAllergyLabel } from "@/lib/children-helpers";
@@ -164,6 +165,7 @@ export default async function KidProfilePage({
                 <div className="text-[14.5px] text-muted">
                   Sin padres vinculados.
                 </div>
+                <VincularPadre kidName={child.full_name} />
               </div>
             </div>
           </div>
