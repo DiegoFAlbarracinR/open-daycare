@@ -165,7 +165,7 @@ export default async function KidProfilePage({
                 <div className="text-[14.5px] text-muted">
                   Sin padres vinculados.
                 </div>
-                <VincularPadre kidName={child.full_name} />
+                <VincularPadre kidName={child.full_name} kidId={child.id} />
               </div>
             </div>
           </div>
