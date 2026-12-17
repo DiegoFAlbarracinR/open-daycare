@@ -1,14 +1,50 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState, type FormEvent } from "react";
+import { createInvitationAction } from "@/app/(app)/kids/actions";
+import { generateInvitationCode } from "@/lib/invitation";
 
 type VincularPadreProps = {
   kidName: string;
+  kidId: string;
 };
 
-export function VincularPadre({ kidName }: VincularPadreProps) {
+export function VincularPadre({ kidName, kidId }: VincularPadreProps) {
   const [open, setOpen] = useState(false);
   const [relationship, setRelationship] = useState("Mamá");
+  const [fullName, setFullName] = useState("");
+  const [email, setEmail] = useState("");
+  const [feedback, setFeedback] = useState<{ success: boolean; message: string } | null>(null);
+  const [generatedCode, setGeneratedCode] = useState("");
+  const formRef = useRef<HTMLFormElement>(null);
+
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setFeedback(null);
+    setGeneratedCode("");
+
+    const fd = new FormData();
+    fd.append("child_id", kidId);
+    fd.append("full_name", fullName);
+    fd.append("email", email);
+    fd.append("relationship", relationship);
+
+    const result = await createInvitationAction(fd);
+    if (result?.success) {
+      setGeneratedCode(result.code || generateInvitationCode());
+      setFeedback({ success: true, message: "Invitación enviada correctamente." });
+      setTimeout(() => {
+        setOpen(false);
+        setFullName("");
+        setEmail("");
+        setRelationship("Mamá");
+        setFeedback(null);
+        setGeneratedCode("");
+      }, 2000);
+    } else {
+      setFeedback({ success: false, message: result?.error || "Error desconocido." });
+    }
+  }
 
   return (
     <>
@@ -70,7 +106,7 @@ export function VincularPadre({ kidName }: VincularPadreProps) {
                   </svg>
                 </button>
               </div>
-              <div className="px-[26px] py-[22px]">
+              <form ref={formRef} onSubmit={handleSubmit} className="px-[26px] py-[22px]">
                 <div className="mb-5 flex gap-[11px] rounded-[14px] bg-[#E3ECFB] p-[13px_16px]">
                   <svg
                     className="mt-px flex-none"
@@ -88,7 +124,7 @@ export function VincularPadre({ kidName }: VincularPadreProps) {
                   </svg>
                   <span className="text-[13.5px] leading-[1.45] text-[#3F5694]">
                     Le enviaremos un correo con un código para que active su
-                    cuenta. Solo verá el feed de Mateo.
+                    cuenta. Solo verá el feed de {kidName}.
                   </span>
                 </div>
 
@@ -100,8 +136,11 @@ export function VincularPadre({ kidName }: VincularPadreProps) {
                 </label>
                 <input
                   id="vincular-nombre"
+                  name="full_name"
                   type="text"
                   placeholder="Ej. Diego Fernández"
+                  value={fullName}
+                  onChange={(e) => setFullName(e.target.value)}
                   className="mb-[18px] w-full rounded-[14px] border-[1.5px] border-[#EADFD0] bg-white px-4 py-[13px] text-[15px] text-ink placeholder:text-[#B6A99B] focus:outline-none"
                 />
 
@@ -113,8 +152,11 @@ export function VincularPadre({ kidName }: VincularPadreProps) {
                 </label>
                 <input
                   id="vincular-email"
+                  name="email"
                   type="email"
                   placeholder="correo@ejemplo.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
                   className="mb-[18px] w-full rounded-[14px] border-[1.5px] border-[#EADFD0] bg-white px-4 py-[13px] text-[15px] text-ink placeholder:text-[#B6A99B] focus:outline-none"
                 />
 
@@ -138,21 +180,34 @@ export function VincularPadre({ kidName }: VincularPadreProps) {
                   ))}
                 </div>
 
-                <div className="mb-5 rounded-[16px] border-[1.5px] border-dashed border-[#E6D08A] bg-[#FBF1D6] p-[18px] text-center">
-                  <div className="mb-2 text-[12px] font-extrabold tracking-[0.7px] text-[#A88526]">
-                    CÓDIGO DE INVITACIÓN
+                {generatedCode && (
+                  <div className="mb-5 rounded-[16px] border-[1.5px] border-dashed border-[#E6D08A] bg-[#FBF1D6] p-[18px] text-center">
+                    <div className="mb-2 text-[12px] font-extrabold tracking-[0.7px] text-[#A88526]">
+                      CÓDIGO DE INVITACIÓN
+                    </div>
+                    <div className="font-display text-[34px] font-semibold tracking-[7px] text-[#8A7234]">
+                      {generatedCode}
+                    </div>
+                    <div className="mt-[6px] text-[13px] text-[#A88526]">
+                      Vence en 7 días
+                    </div>
                   </div>
-                  <div className="font-display text-[34px] font-semibold tracking-[7px] text-[#8A7234]">
-                    7K4P9
+                )}
+
+                {feedback && (
+                  <div
+                    className={`mb-4 rounded-[12px] p-[12px_16px] text-[14px] font-extrabold ${
+                      feedback.success
+                        ? "border border-[#A8D8A4] bg-[#E8F5E7] text-[#2D7A2D]"
+                        : "border border-[#F4A8A0] bg-[#FBDAD6] text-[#C5413A]"
+                    }`}
+                  >
+                    {feedback.message}
                   </div>
-                  <div className="mt-[6px] text-[13px] text-[#A88526]">
-                    Vence en 7 días
-                  </div>
-                </div>
+                )}
 
                 <button
-                  type="button"
-                  onClick={() => setOpen(false)}
+                  type="submit"
                   className="flex w-full items-center justify-center gap-[9px] rounded-[14px] bg-gradient-to-b from-[#F4977E] to-[#EE8164] px-4 py-[14px] text-[15.5px] font-extrabold text-white shadow-[0_10px_22px_-8px_rgba(238,129,100,0.7)]"
                 >
                   <svg
@@ -170,7 +225,7 @@ export function VincularPadre({ kidName }: VincularPadreProps) {
                   </svg>
                   Enviar invitación
                 </button>
-              </div>
+              </form>
             </div>
           </div>
         </div>

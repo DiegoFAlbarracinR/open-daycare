@@ -4,7 +4,6 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { loginAction } from "@/app/login/actions";
-import { staffLogin } from "@/lib/auth-data";
 
 export function LoginForm() {
   const router = useRouter();
@@ -32,7 +31,7 @@ export function LoginForm() {
       <input
         type="email"
         name="email"
-        defaultValue={staffLogin.email}
+        defaultValue="ana@salasoles.test"
         className="mb-[18px] w-full rounded-[14px] border-[1.5px] border-[#EADFD0] bg-white px-4 py-[14px] text-[15px] text-ink placeholder:text-[#B6A99B] focus:outline-none disabled:opacity-60"
         disabled={isPending}
       />
