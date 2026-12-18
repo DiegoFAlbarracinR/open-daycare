@@ -1,6 +1,7 @@
 import { CrearPublicacion } from "@/components/crear-publicacion";
-import { currentUser, room } from "@/lib/feed-data";
 import { logoutAction } from "@/app/login/actions";
+import { createClient } from "@/utils/supabase/server";
+import { cookies } from "next/headers";
 
 const navItems = [
   {
@@ -84,7 +85,50 @@ type AppSidebarProps = {
   active?: "feed" | "kids";
 };
 
-export function AppSidebar({ active = "feed" }: AppSidebarProps) {
+export async function AppSidebar({ active = "feed" }: AppSidebarProps) {
+  const supabase = createClient(await cookies());
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  let displayName = "Usuario";
+  let displayRole = "";
+  let roomName = "Sala";
+  let userRole = "";
+
+  if (user) {
+    const { data: profile } = await supabase
+      .from("users")
+      .select("full_name, role, room_id")
+      .eq("id", user.id)
+      .single();
+
+    if (profile) {
+      displayName = profile.full_name;
+      const roleLabels: Record<string, string> = {
+        staff: "Maestro/a",
+        admin: "Administrador/a",
+        parent: "Padre/Madre",
+      };
+      displayRole = roleLabels[profile.role] || profile.role;
+      userRole = profile.role;
+
+      const { data: room } = await supabase
+        .from("rooms")
+        .select("name")
+        .eq("id", profile.room_id)
+        .single();
+
+      if (room) {
+        roomName = room.name;
+      }
+    }
+  }
+
+  const roleLabel = displayRole ? `${displayRole} · ${roomName}` : roomName;
+  const initial = displayName[0]?.toUpperCase() || "?";
+
   return (
     <aside className="sticky top-0 flex h-screen w-[248px] flex-none flex-col border-r border-line bg-surface px-4 py-6">
       <div className="flex items-center gap-[11px] px-2 pb-[22px] pt-1">
@@ -108,12 +152,12 @@ export function AppSidebar({ active = "feed" }: AppSidebarProps) {
             OpenDayCare
           </div>
           <div className="mt-0.5 text-[11.5px] text-muted-soft">
-            {room.name}
+            {roomName}
           </div>
         </div>
       </div>
 
-      <CrearPublicacion />
+      {userRole === "staff" || userRole === "admin" ? <CrearPublicacion /> : null}
 
       <nav className="flex flex-1 flex-col gap-1">
         {navItems.map((item) => {
@@ -138,14 +182,14 @@ export function AppSidebar({ active = "feed" }: AppSidebarProps) {
       <div className="mt-[10px] border-t border-line pt-[14px]">
         <div className="flex items-center gap-[11px] px-2 py-1.5">
           <div className="flex h-[38px] w-[38px] flex-none items-center justify-center rounded-full bg-peach font-display text-[16px] font-semibold text-white">
-            {currentUser.initial}
+            {initial}
           </div>
           <div className="min-w-0 flex-1">
             <div className="text-[14px] font-extrabold text-ink">
-              {currentUser.name}
+              {displayName}
             </div>
             <div className="text-[12px] text-muted-soft">
-              {currentUser.role}
+              {roleLabel}
             </div>
           </div>
           <form action={logoutAction}>

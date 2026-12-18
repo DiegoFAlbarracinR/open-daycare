@@ -22,6 +22,24 @@ const badges: Record<
     text: "text-[#4E72C8]",
     label: "ANUNCIO",
   },
+  comida: {
+    wrapper: "bg-[#9A7B1E]",
+    dot: "bg-[#9A7B1E]",
+    text: "text-white",
+    label: "COMIDA",
+  },
+  siesta: {
+    wrapper: "bg-[#E7DCF6]",
+    dot: "bg-[#7B5FC0]",
+    text: "text-[#7B5FC0]",
+    label: "SIESTA",
+  },
+  foto: {
+    wrapper: "bg-[#FBD8CC]",
+    dot: "bg-[#D9684A]",
+    text: "text-[#D9684A]",
+    label: "FOTO",
+  },
 };
 
 export function PostCard({ post }: { post: Post }) {
@@ -79,7 +97,13 @@ export function PostCard({ post }: { post: Post }) {
         {post.body}
       </p>
 
-      {post.photoLabel ? (
+      {post.photoUrl ? (
+        <img
+          src={post.photoUrl}
+          alt={post.photoLabel || "Foto"}
+          className="mt-[14px] h-[200px] w-full rounded-[16px] object-cover"
+        />
+      ) : post.photoLabel ? (
         <div className="mt-[14px] flex h-[200px] flex-col items-center justify-center gap-2 rounded-[16px] border-[1.5px] border-dashed border-[#DBCDBA] bg-[#F4ECE1] text-[#B0A290]">
           <svg
             width="30"

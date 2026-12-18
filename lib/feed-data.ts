@@ -1,4 +1,24 @@
-export type PostKind = "logro" | "actividad" | "anuncio";
+export type PostType = "meal" | "nap" | "activity" | "achievement" | "photo" | "announcement";
+
+export type PostKind = "logro" | "actividad" | "anuncio" | "comida" | "siesta" | "foto";
+
+export const POST_TYPE_LABELS: Record<PostType, string> = {
+  meal: "Comida",
+  nap: "Siesta",
+  activity: "Actividad",
+  achievement: "Logro",
+  photo: "Foto",
+  announcement: "Anuncio",
+};
+
+export const POST_TYPE_TO_KIND: Record<PostType, PostKind> = {
+  meal: "comida",
+  nap: "siesta",
+  activity: "actividad",
+  achievement: "logro",
+  photo: "foto",
+  announcement: "anuncio",
+};
 
 export type PostAuthor = {
   name: string;
@@ -10,6 +30,7 @@ export type PostAuthor = {
 
 export type Post = {
   id: string;
+  type: PostType;
   kind: PostKind;
   author: PostAuthor;
   time: string;
@@ -17,6 +38,7 @@ export type Post = {
   audience: string;
   body: string;
   photoLabel?: string;
+  photoUrl?: string;
   likes: number;
   comments: number;
   editable: boolean;
@@ -35,57 +57,4 @@ export const room = {
   dateLabel: "martes 17 jun",
 };
 
-export const posts: Post[] = [
-  {
-    id: "mateo-logro-1420",
-    kind: "logro",
-    author: {
-      name: "Mateo",
-      initial: "M",
-      avatarBg: "#A9D9E8",
-      avatarFg: "#1F7A93",
-    },
-    time: "14:20",
-    publishedBy: "publicado por vos",
-    audience: "Para: familia de Mateo",
-    body: "¡Usó el orinal solito por primera vez! Estaba feliz de contárselo a todos. Un gran paso.",
-    likes: 3,
-    comments: 1,
-    editable: true,
-  },
-  {
-    id: "mateo-actividad-0940",
-    kind: "actividad",
-    author: {
-      name: "Mateo",
-      initial: "M",
-      avatarBg: "#A9D9E8",
-      avatarFg: "#1F7A93",
-    },
-    time: "09:40",
-    publishedBy: "publicado por vos",
-    audience: "Para: familia de Mateo",
-    body: "Pintamos con témperas esta mañana. Mateo eligió el azul para todo y se concentró un montón mezclando colores.",
-    photoLabel: "Foto · pintando con témperas",
-    likes: 5,
-    comments: 2,
-    editable: true,
-  },
-  {
-    id: "anuncio-general-0750",
-    kind: "anuncio",
-    author: {
-      name: "Anuncio general",
-      icon: "megaphone",
-      avatarBg: "#CCD8F4",
-      avatarFg: "#4E72C8",
-    },
-    time: "07:50",
-    publishedBy: "publicado por vos",
-    audience: "Para: toda la sala",
-    body: "El viernes salimos al parque por la mañana. Recuerden mandar gorra y una botellita de agua.",
-    likes: 8,
-    comments: 0,
-    editable: true,
-  },
-];
+
