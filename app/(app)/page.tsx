@@ -1,9 +1,53 @@
 import { AppSidebar } from "@/components/app-sidebar";
 import { PostCard } from "@/components/post-card";
-import { currentUser, posts, room } from "@/lib/feed-data";
+import { createClient } from "@/utils/supabase/server";
+import { cookies } from "next/headers";
+import { getPosts } from "@/lib/posts";
+import { redirect } from "next/navigation";
 
-export default function Home() {
-  const firstName = currentUser.name.split(" ")[0];
+export default async function Home() {
+  const supabase = createClient(await cookies());
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user) {
+    redirect("/login");
+  }
+
+  const { data: userProfile } = await supabase
+    .from("users")
+    .select("id, role, room_id, full_name")
+    .eq("id", user.id)
+    .single();
+
+  if (!userProfile) {
+    redirect("/login");
+  }
+
+  const { data: roomData } = await supabase
+    .from("rooms")
+    .select("id, name")
+    .eq("id", userProfile.room_id)
+    .single();
+
+  const { count: childCount } = await supabase
+    .from("children")
+    .select("*", { count: "exact", head: true })
+    .eq("room_id", userProfile.room_id)
+    .eq("status", "active");
+
+  const posts = await getPosts(supabase, userProfile.room_id, userProfile.full_name);
+
+  const firstName = userProfile.full_name.split(" ")[0];
+  const now = new Date();
+  const dateLabel = now.toLocaleDateString("es-ES", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+  });
+  const roomName = roomData?.name || "Sala";
 
   return (
     <div className="flex min-h-screen min-w-[1024px] bg-cream">
@@ -12,19 +56,19 @@ export default function Home() {
         <div className="mx-auto w-full max-w-[760px] px-10 pb-20 pt-[34px]">
           <div className="mb-6">
             <div className="mb-1 text-[12.5px] font-extrabold tracking-[0.8px] text-coral-strong">
-              GUARDERÍA · {room.name.toUpperCase()}
+              GUARDERÍA · {roomName.toUpperCase()}
             </div>
             <h1 className="m-0 font-display text-[30px] font-semibold text-ink">
               Buenas, {firstName}
             </h1>
             <p className="mt-[5px] text-[14.5px] text-muted">
-              {room.childCount} niños · {room.dateLabel}
+              {childCount ?? 0} niños · {dateLabel}
             </p>
           </div>
 
           <div className="mb-6 flex items-center gap-[14px] rounded-[18px] border border-line bg-surface px-[18px] py-[14px] shadow-[0_4px_14px_-10px_rgba(120,90,60,0.4)]">
             <div className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-peach font-display text-[16px] font-semibold text-white">
-              {currentUser.initial}
+              {firstName[0]}
             </div>
             <span className="flex-1 text-[15px] text-muted-soft">
               Compartí un momento…
