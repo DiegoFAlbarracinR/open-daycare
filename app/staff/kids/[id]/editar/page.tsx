@@ -37,7 +37,7 @@ export default function EditarNinoPage() {
       if (childRes.data) {
         setFormData(childRes.data);
       } else {
-        router.push("/kids");
+        router.push("/staff/kids");
       }
       setLoading(false);
     }
@@ -60,7 +60,7 @@ export default function EditarNinoPage() {
     <div className="flex min-h-screen items-start justify-center bg-cream p-[40px_24px]">
       <div className="w-full max-w-[520px] overflow-hidden rounded-[24px] border border-line bg-[#FBF4EC] shadow-[0_20px_50px_-24px_rgba(63,54,46,0.35)]">
         <div className="flex items-center justify-between border-b border-line px-[26px] py-5">
-          <Link href={`/kids/${id}`} className="text-[15px] font-bold text-muted">
+          <Link href={`/staff/kids/${id}`} className="text-[15px] font-bold text-muted">
             Cancelar
           </Link>
           <span className="font-display text-[18px] font-semibold text-ink">

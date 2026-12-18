@@ -1,4 +1,4 @@
-import { AppSidebar } from "@/components/app-sidebar";
+import { StaffSidebar } from "@/components/staff-sidebar";
 import { PostCard } from "@/components/post-card";
 import { createClient } from "@/utils/supabase/server";
 import { cookies } from "next/headers";
@@ -50,8 +50,8 @@ export default async function Home() {
   const roomName = roomData?.name || "Sala";
 
   return (
-    <div className="flex min-h-screen min-w-[1024px] bg-cream">
-      <AppSidebar />
+    <>
+      <StaffSidebar />
       <main className="h-screen min-w-0 flex-1 overflow-y-auto">
         <div className="mx-auto w-full max-w-[760px] px-10 pb-20 pt-[34px]">
           <div className="mb-6">
@@ -104,6 +104,6 @@ export default async function Home() {
           </div>
         </div>
       </main>
-    </div>
+    </>
   );
 }

@@ -42,7 +42,7 @@ export async function updateSession(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const isPublicPath = publicPaths.some(
     (p) => pathname === p || pathname.startsWith(p + "/"),
-  );
+  ) || pathname.startsWith("/auth/");
 
   if (!user && !isPublicPath) {
     // No session on protected path → redirect to login
@@ -52,9 +52,10 @@ export async function updateSession(request: NextRequest) {
   }
 
   if (user && isPublicPath) {
-    // Has session on public auth path → redirect to home
+    // Has session on public auth path → redirect to staff
+    // (final role-based redirect is handled in the layout)
     const url = request.nextUrl.clone();
-    url.pathname = "/";
+    url.pathname = "/staff";
     return NextResponse.redirect(url);
   }
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
-import { createInvitationAction } from "@/app/(app)/kids/actions";
+import { createInvitationAction } from "@/app/staff/kids/actions";
 import { generateInvitationCode } from "@/lib/invitation";
 
 type VincularPadreProps = {

@@ -1,4 +1,4 @@
-import { CrearPublicacion } from "@/components/crear-publicacion";
+import Link from "next/link";
 import { logoutAction } from "@/app/login/actions";
 import { createClient } from "@/utils/supabase/server";
 import { cookies } from "next/headers";
@@ -7,6 +7,7 @@ const navItems = [
   {
     key: "feed",
     label: "Feed",
+    href: "/family",
     icon: (
       <svg
         width="19"
@@ -23,8 +24,9 @@ const navItems = [
     ),
   },
   {
-    key: "kids",
-    label: "Niños",
+    key: "resumen",
+    label: "Resumen del día",
+    href: "/family/resumen-dia",
     icon: (
       <svg
         width="19"
@@ -36,33 +38,15 @@ const navItems = [
         strokeLinecap="round"
         strokeLinejoin="round"
       >
-        <circle cx="9" cy="7" r="3" />
-        <circle cx="17" cy="9" r="2.4" />
-        <path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 20a5 5 0 0 1 5.5-4.9" />
-      </svg>
-    ),
-  },
-  {
-    key: "avisos",
-    label: "Avisos",
-    icon: (
-      <svg
-        width="19"
-        height="19"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0" />
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
       </svg>
     ),
   },
   {
     key: "mi-cuenta",
     label: "Mi cuenta",
+    href: "/family/mi-cuenta",
     icon: (
       <svg
         width="19"
@@ -81,11 +65,11 @@ const navItems = [
   },
 ];
 
-type AppSidebarProps = {
-  active?: "feed" | "kids";
+type FamilySidebarProps = {
+  active?: "feed" | "resumen" | "mi-cuenta";
 };
 
-export async function AppSidebar({ active = "feed" }: AppSidebarProps) {
+export async function FamilySidebar({ active = "feed" }: FamilySidebarProps) {
   const supabase = createClient(await cookies());
 
   const {
@@ -93,40 +77,45 @@ export async function AppSidebar({ active = "feed" }: AppSidebarProps) {
   } = await supabase.auth.getUser();
 
   let displayName = "Usuario";
-  let displayRole = "";
-  let roomName = "Sala";
-  let userRole = "";
+  let displaySubtitle = "";
+  const childNames: string[] = [];
 
   if (user) {
     const { data: profile } = await supabase
       .from("users")
-      .select("full_name, role, room_id")
+      .select("full_name")
       .eq("id", user.id)
       .single();
 
     if (profile) {
       displayName = profile.full_name;
-      const roleLabels: Record<string, string> = {
-        staff: "Maestro/a",
-        admin: "Administrador/a",
-        parent: "Padre/Madre",
-      };
-      displayRole = roleLabels[profile.role] || profile.role;
-      userRole = profile.role;
 
-      const { data: room } = await supabase
-        .from("rooms")
-        .select("name")
-        .eq("id", profile.room_id)
-        .single();
+      const { data: parentChildren } = await supabase
+        .from("parent_children")
+        .select("child_id, children(full_name)")
+        .eq("parent_id", user.id);
 
-      if (room) {
-        roomName = room.name;
+      if (parentChildren && parentChildren.length > 0) {
+        for (const pc of parentChildren) {
+          const child = (pc as unknown as { children: { full_name: string }[] | null })?.children;
+          if (child && child.length > 0 && child[0]?.full_name) {
+            childNames.push(child[0].full_name);
+          }
+        }
+      }
+
+      if (childNames.length > 0) {
+        const firstName = displayName.split(" ")[0];
+        const roleLabel = "Mamá/Papá";
+        const childrenLabel =
+          childNames.length === 1
+            ? `de ${childNames[0]}`
+            : `de ${childNames.join(", ")}`;
+        displaySubtitle = `${roleLabel} ${childrenLabel}`;
       }
     }
   }
 
-  const roleLabel = displayRole ? `${displayRole} · ${roomName}` : roomName;
   const initial = displayName[0]?.toUpperCase() || "?";
 
   return (
@@ -152,19 +141,18 @@ export async function AppSidebar({ active = "feed" }: AppSidebarProps) {
             OpenDayCare
           </div>
           <div className="mt-0.5 text-[11.5px] text-muted-soft">
-            {roomName}
+            Familia
           </div>
         </div>
       </div>
-
-      {userRole === "staff" || userRole === "admin" ? <CrearPublicacion /> : null}
 
       <nav className="flex flex-1 flex-col gap-1">
         {navItems.map((item) => {
           const isActive = item.key === active;
           return (
-            <span
+            <Link
               key={item.label}
+              href={item.href}
               aria-current={isActive ? "page" : undefined}
               className={
                 isActive
@@ -174,7 +162,7 @@ export async function AppSidebar({ active = "feed" }: AppSidebarProps) {
             >
               {item.icon}
               {item.label}
-            </span>
+            </Link>
           );
         })}
       </nav>
@@ -188,8 +176,8 @@ export async function AppSidebar({ active = "feed" }: AppSidebarProps) {
             <div className="text-[14px] font-extrabold text-ink">
               {displayName}
             </div>
-            <div className="text-[12px] text-muted-soft">
-              {roleLabel}
+            <div className="truncate text-[12px] text-muted-soft">
+              {displaySubtitle}
             </div>
           </div>
           <form action={logoutAction}>
