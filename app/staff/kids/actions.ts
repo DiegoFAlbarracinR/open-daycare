@@ -34,8 +34,8 @@ export async function createChild(formData: FormData) {
     return { error: error.message };
   }
 
-  revalidatePath("/kids");
-  redirect("/kids");
+  revalidatePath("/staff/kids");
+  redirect("/staff/kids");
 }
 
 export async function updateChild(id: string, formData: FormData) {
@@ -69,9 +69,9 @@ export async function updateChild(id: string, formData: FormData) {
     return { error: error.message };
   }
 
-  revalidatePath("/kids");
-  revalidatePath(`/kids/${id}`);
-  redirect(`/kids/${id}`);
+  revalidatePath("/staff/kids");
+  revalidatePath(`/staff/kids/${id}`);
+  redirect(`/staff/kids/${id}`);
 }
 
 export async function createInvitationAction(formData: FormData) {
@@ -154,6 +154,6 @@ export async function createInvitationAction(formData: FormData) {
     return { success: false, error: emailResult.error };
   }
 
-  revalidatePath(`/kids/${childId}`);
+  revalidatePath(`/staff/kids/${childId}`);
   return { success: true, code };
 }

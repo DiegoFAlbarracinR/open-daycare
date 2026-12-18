@@ -1,5 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { Post, PostAuthor, PostKind, POST_TYPE_TO_KIND } from "./feed-data";
+import { Post, PostAuthor, POST_TYPE_TO_KIND, PostType } from "./feed-data";
 
 export type DbPost = {
   id: string;
@@ -73,7 +73,7 @@ export function transformPost(item: PostWithDetails, authorName: string): Post {
 
   return {
     id: item.post.id,
-    type: item.post.type as any,
+    type: item.post.type as PostType,
     kind,
     author,
     time,
@@ -87,6 +87,20 @@ export function transformPost(item: PostWithDetails, authorName: string): Post {
     editable: false,
   };
 }
+
+type PostsQueryRow = {
+  id: string;
+  author_id: string;
+  room_id: string;
+  type: string;
+  title: string | null;
+  body: string;
+  published_at: string;
+  created_at: string;
+  updated_at: string;
+  post_children: { child_id: string; children: { full_name: string }[] | null }[];
+  post_photos: { id: string; url: string; width: number | null; height: number | null; position: number }[];
+};
 
 export async function getPosts(
   supabase: SupabaseClient,
@@ -126,11 +140,11 @@ export async function getPosts(
 
   if (postsError || !postsData) return [];
 
-  const transformed = postsData.map((row: any) => {
+  const transformed = postsData.map((row: PostsQueryRow) => {
     const children: DbPostChild[] = (row.post_children || []).map(
-      (pc: any) => ({
+      (pc) => ({
         child_id: pc.child_id,
-        full_name: pc.children?.full_name || "",
+        full_name: pc.children?.[0]?.full_name || "",
       })
     );
 

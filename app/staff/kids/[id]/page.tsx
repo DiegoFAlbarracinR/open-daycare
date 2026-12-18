@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AppSidebar } from "@/components/app-sidebar";
+import { StaffSidebar } from "@/components/staff-sidebar";
 import { VincularPadre } from "@/components/vincular-padre";
 import { createClient } from "@/utils/supabase/server";
 import { cookies } from "next/headers";
@@ -36,12 +36,12 @@ export default async function KidProfilePage({
   const initial = getInitial(child.full_name);
 
   return (
-    <div className="flex min-h-screen min-w-[1024px] bg-cream">
-      <AppSidebar active="kids" />
+    <>
+      <StaffSidebar active="kids" />
       <main className="h-screen min-w-0 flex-1 overflow-y-auto">
         <div className="mx-auto w-full max-w-[820px] px-10 pb-20 pt-[34px]">
           <Link
-            href="/kids"
+            href="/staff/kids"
             className="mb-5 flex items-center gap-[7px] text-[14px] font-bold text-muted"
           >
             <svg
@@ -77,7 +77,7 @@ export default async function KidProfilePage({
                   </p>
                 </div>
                 <Link
-                  href={`/kids/${child.id}/editar`}
+                  href={`/staff/kids/${child.id}/editar`}
                   className="flex-none rounded-[12px] border-[1.5px] border-line bg-surface px-4 py-[9px] text-[14px] font-bold text-[#6E6359]"
                 >
                   Editar
@@ -139,7 +139,7 @@ export default async function KidProfilePage({
 
             <div className="flex w-[300px] flex-none flex-col gap-[14px]">
               <Link
-                href={`/kids/${child.id}/resumen`}
+                href={`/staff/kids/${child.id}/resumen`}
                 className="flex w-full items-center justify-center gap-[9px] rounded-[14px] bg-ink px-[13px] py-[13px] text-[15px] font-extrabold text-white"
               >
                 <svg
@@ -171,6 +171,6 @@ export default async function KidProfilePage({
           </div>
         </div>
       </main>
-    </div>
+    </>
   );
 }

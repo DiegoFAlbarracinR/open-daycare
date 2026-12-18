@@ -15,13 +15,37 @@ export async function loginAction(formData: FormData): Promise<LoginResult> {
   }
 
   const supabase = createClient(await cookies());
-  const { error } = await supabase.auth.signInWithPassword({ email, password });
+  const { error: signInError } = await supabase.auth.signInWithPassword({ email, password });
 
-  if (error) {
-    return { success: false, error: error.message };
+  if (signInError) {
+    return { success: false, error: signInError.message };
   }
 
-  return { success: true };
+  // Read role and redirect accordingly
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user) {
+    return { success: false, error: "No se pudo obtener la sesión." };
+  }
+
+  const { data: profile } = await supabase
+    .from("users")
+    .select("role")
+    .eq("id", user.id)
+    .single();
+
+  if (!profile) {
+    return { success: false, error: "No se encontró tu perfil. Contacta a soporte." };
+  }
+
+  if (profile.role === "parent") {
+    redirect("/family");
+  }
+
+  // staff or admin
+  redirect("/staff");
 }
 
 export async function logoutAction(): Promise<void> {

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AppSidebar } from "@/components/app-sidebar";
+import { StaffSidebar } from "@/components/staff-sidebar";
 import { KidCard } from "@/components/kid-card";
 import { createClient } from "@/utils/supabase/server";
 import { cookies } from "next/headers";
@@ -42,8 +42,8 @@ export default async function KidsPage(props: {
   }
 
   return (
-    <div className="flex min-h-screen min-w-[1024px] bg-cream">
-      <AppSidebar active="kids" />
+    <>
+      <StaffSidebar active="kids" />
       <main className="h-screen min-w-0 flex-1 overflow-y-auto">
         <div className="mx-auto w-full max-w-[880px] px-10 pb-20 pt-[34px]">
           <div className="mb-[22px] flex items-end justify-between gap-4">
@@ -56,7 +56,7 @@ export default async function KidsPage(props: {
               </h1>
             </div>
             <Link
-              href="/kids/nuevo"
+              href="/staff/kids/nuevo"
               className="flex items-center gap-2 rounded-[14px] bg-[linear-gradient(180deg,#F4977E,#EE8164)] px-[18px] py-[11px] text-[14.5px] font-extrabold text-white shadow-[0_8px_18px_-8px_rgba(238,129,100,0.7)]"
             >
               <svg
@@ -141,6 +141,6 @@ export default async function KidsPage(props: {
           )}
         </div>
       </main>
-    </div>
+    </>
   );
 }
